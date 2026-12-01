@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wholesale — Millrace Coffee Roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="section" style="padding-top:38px"><div class="wrap">
+  <div class="two-col">
+    <div style="max-width:38em">
+      <h1 style="font-size:40px;margin-bottom:12px">Coffee for your shop</h1>
+      <p>We supply about thirty cafés, bakeries, and offices around Portland. Wholesale bags are 1kg and 5kg, roasted on the same Tuesday/Friday runs as everything else — wholesale customers do not get the old stock, they get the same roast, bigger bags.</p>
+      <p>Pricing starts at $38/kg for the House Blend and scales with volume. Delivery inside Portland is Devon on the cargo bike for orders under 10kg, the van for anything bigger. Outside Portland we ship.</p>
+      <p>We will also train your staff for an afternoon, once, for free — after that it is $60/hour and honestly you will not need it.</p>
+      <p>Minimum first order is 5kg. No contracts. If the coffee stops selling, stop ordering; we will figure out why together.</p>
+      <p style="color:var(--ink-soft)">Prefer to talk first? (503) 555-0119, ask for Devon.</p>
+    </div>
+    <form id="ws-form" class="summary-box" novalidate>
+      <h3 style="margin-top:0">Ask for the price list</h3>
+      <div class="field"><label class="fl" for="w-biz">Business name</label>
+        <input type="text" id="w-biz"><div class="err">What is the business called?</div></div>
+      <div class="field"><label class="fl" for="w-contact">Your name</label>
+        <input type="text" id="w-contact"><div class="err">Who are we writing to?</div></div>
+      <div class="field"><label class="fl" for="w-email">Email</label>
+        <input type="email" id="w-email"><div class="err">That email does not look right.</div></div>
+      <div class="field"><label class="fl" for="w-vol">Rough volume</label>
+        <select id="w-vol">
+          <option>Under 5 kg / month</option>
+          <option selected>5–10 kg / month</option>
+          <option>10–15 kg / month</option>
+          <option>15–30 kg / month</option>
+          <option>Over 30 kg / month</option>
+        </select></div>
+      <div class="field"><label class="fl" for="w-msg">Anything we should know</label>
+        <textarea id="w-msg" rows="3" placeholder="Drip only, espresso too, opening in March…"></textarea></div>
+      <button class="btn" type="submit" style="width:100%">Send inquiry</button>
+      <p id="ws-done" style="display:none;margin-top:10px"><b>Got it.</b> Devon replies within one working day, usually faster.</p>
+    </form>
+  </div>
+</div></section>
+
+<script src="js/store.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/app.js"></script>
+<script>
+  var M = MILLRACE;
+  function check(id, ok) {
+    var el = document.getElementById(id);
+    el.closest('.field').classList.toggle('bad', !ok);
+    return ok;
+  }
+  document.getElementById('ws-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    ok = check('w-biz', document.getElementById('w-biz').value.trim().length > 1) && ok;
+    ok = check('w-contact', document.getElementById('w-contact').value.trim().length > 1) && ok;
+    ok = check('w-email', /.+@.+\..+/.test(document.getElementById('w-email').value)) && ok;
+    if (!ok) return;
+    M.saveLead({
+      biz: document.getElementById('w-biz').value.trim(),
+      contact: document.getElementById('w-contact').value.trim(),
+      email: document.getElementById('w-email').value.trim(),
+      volume: document.getElementById('w-vol').value,
+      msg: document.getElementById('w-msg').value.trim(),
+      when: M.fmtDate(new Date())
+    });
+    document.getElementById('ws-done').style.display = 'block';
+    e.target.querySelector('button').disabled = true;
+  });
+</script>
+</body>
+</html>
