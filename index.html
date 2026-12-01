@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millrace Coffee Roasters — Portland, OR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Coffee roasted on <span class="stamp">Tuesdays &amp; Fridays.</span> Shipped the day after.</h1>
+    <p class="lede">We are a small roastery on SE Ankeny in Portland. Eight coffees, roasted in 12-kilo batches, none of it sitting in a warehouse going stale. If a bag is more than ten days off roast, we do not sell it — we drink it ourselves, sadly.</p>
+    <p>
+      <a class="btn" href="shop.html">Shop the coffee</a>
+      <a class="btn ghost" href="about.html" style="margin-left:8px">About the roastery</a>
+    </p>
+    <div class="hero-meta">
+      <span><b>Next roast:</b> <span id="next-roast">—</span></span>
+      <span><b>Last roast:</b> <span id="last-roast">—</span></span>
+      <span><b>Shipping:</b> free over $40</span>
+    </div>
+  </div>
+  <figure class="hero-photo" style="margin:0">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&q=80&auto=format&fit=crop" alt="Roasting a batch at the Millrace roastery">
+    <figcaption>Thursday is for fixing the roaster. It always breaks on a Thursday.</figcaption>
+  </figure>
+</div></section>
+
+<div class="roast-band"><div class="wrap">
+  <h2>How the week works</h2>
+  <p>Green coffee comes in Monday. We roast Tuesday and Friday, cup everything Wednesday and Saturday morning, and ship the day after each roast. Order by Monday night and your coffee is roasted Tuesday, in the mail Wednesday.</p>
+  <span class="next" id="band-next">Next roast: —</span>
+</div></div>
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <h2>Start with these three</h2>
+    <p>The full list is eight. These are the ones people reorder.</p>
+  </div>
+  <div class="grid" id="featured"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>From the inbox</h2><p>Real emails, typos kept.</p></div>
+  <div class="quotes">
+    <blockquote>"The Guji made my mornings stupid good. I have stopped buying coffee at the place by my office and the guy noticed."<footer>— Renata, Seattle (ordered 6 times)</footer></blockquote>
+    <blockquote>"Bag arrived still smelling like the roast day. Because it basically was."<footer>— Tom, Bend</footer></blockquote>
+  </div>
+</div></section>
+
+<div class="sub-band" id="subscribe"><div class="wrap">
+  <div>
+    <h2>The standing order</h2>
+    <p style="margin:8px 0 0">Pick a coffee, pick every 2 or 4 weeks, and a bag shows up roasted that week. Pause or cancel by replying to any email we send — a person reads them. Subscriptions are 10% off the bag price, applied when we email your payment link.</p>
+  </div>
+  <form id="sub-form" novalidate>
+    <div class="field"><label class="fl" for="sub-coffee">Coffee</label>
+      <select id="sub-coffee"></select></div>
+    <div class="field"><label class="fl" for="sub-freq">How often</label>
+      <select id="sub-freq"><option>Every 2 weeks</option><option>Every 4 weeks</option></select></div>
+    <div class="field"><label class="fl" for="sub-name">Your name</label><input type="text" id="sub-name" autocomplete="name"></div>
+    <div class="field"><label class="fl" for="sub-email">Email</label><input type="email" id="sub-email" autocomplete="email">
+      <div class="err">That email does not look right.</div></div>
+    <button class="btn ink" type="submit">Start my standing order</button>
+    <p id="sub-done" style="display:none;margin-top:10px"><b>You are on the list.</b> First bag goes out with the next roast.</p>
+  </form>
+</div></div>
+
+<script src="js/store.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/app.js"></script>
+<script>
+  var M = MILLRACE;
+  document.getElementById('next-roast').textContent = M.fmtDate(M.nextRoast(new Date()));
+  document.getElementById('last-roast').textContent = M.fmtDate(M.lastRoast(new Date()));
+  document.getElementById('band-next').textContent = 'Next roast: ' + M.fmtDate(M.nextRoast(new Date()));
+
+  var featured = ['house', 'guji', 'nightshift'];
+  document.getElementById('featured').innerHTML = featured.map(function (id) {
+    var c = M.coffee(id);
+    return '<a class="card" href="product.html?id=' + c.id + '">' +
+      '<span class="ph"><img src="' + c.img + '" alt="' + c.name + '"></span>' +
+      '<span class="body"><h3>' + c.name + '</h3>' +
+      '<span class="notes">' + c.notes + '</span>' +
+      '<span class="row"><span class="price">from ' + M.money(c.price250) + '</span>' +
+      '<span class="tag">' + c.roast + ' roast</span></span></span></a>';
+  }).join('');
+
+  var sel = document.getElementById('sub-coffee');
+  sel.innerHTML = M.COFFEES.map(function (c) { return '<option value="' + c.id + '">' + c.name + ' — ' + M.money(c.price250) + ' / 250g</option>'; }).join('');
+
+  document.getElementById('sub-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('sub-email'), name = document.getElementById('sub-name');
+    var ok = /.+@.+\..+/.test(email.value);
+    email.closest('.field').classList.toggle('bad', !ok);
+    if (!ok || !name.value.trim()) { if (!name.value.trim()) name.focus(); return; }
+    M.saveSub({ name: name.value.trim(), email: email.value.trim(), coffee: sel.value,
+      freq: document.getElementById('sub-freq').value, when: M.fmtDate(new Date()) });
+    document.getElementById('sub-done').style.display = 'block';
+    e.target.querySelector('button').disabled = true;
+  });
+</script>
+</body>
+</html>
