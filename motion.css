@@ -1,79 +1,38 @@
-/* Motion layer styles — loaded only by the browsing pages
-   (home, shop, product). The cart, checkout and the roastery view
-   keep the plain styles.css and stay completely still. */
+/* Motion layer — loaded only by the browsing pages (home, shop,
+   product). The cart, checkout and the roastery view keep the plain
+   styles.css and stay completely still.
 
-/* Lenis' own recommended base styles */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-/* hero headline line masks — the spans are built by motion.js;
-   without JS these classes never appear and the h1 is plain text */
-.w-word { display: inline-block; }
-.w-mask {
-  display: block; overflow: hidden;
-  /* a little room below the baseline so descenders aren't clipped
-     while the line is mid-rise */
-  padding-bottom: 0.09em; margin-bottom: -0.09em;
-}
-.w-inner { display: block; will-change: transform; }
-
-.hero-photo { will-change: clip-path; }
-
-/* the hero and product photos sit in a kraft frame; motion.js wraps
-   the img in this so the zoom and drift never spill past the frame
-   onto the page */
-.ph-clip { display: block; overflow: hidden; }
-.ph-clip img { will-change: transform; }
-
-/* ---------- micro-interactions ---------- */
-
-/* nav links grow a line underneath instead of just changing colour;
-   the cart link already has its box, so it sits this one out */
-.main-nav a:not(.cart-link) { position: relative; }
-.main-nav a:not(.cart-link)::after {
-  content: ''; position: absolute; left: 0; bottom: -5px;
-  width: 100%; height: 2px; background: var(--orange);
-  transform: scaleX(0); transform-origin: right;
-  transition: transform 0.22s ease-out;
-}
-.main-nav a:not(.cart-link):hover::after { transform: scaleX(1); transform-origin: left; }
+   Roastery pace: unhurried, mechanical. Two moves, both with a job:
+   - bag tiles wipe in once as the grid scrolls (a shelf being faced),
+   - a bag turns slightly under the cursor, like picking it up.
+   No smooth-scroll library, no parallax, no fade-up on text, and the
+   roast board never animates — it's a board. The hidden state is set
+   by motion.js, never by CSS, so with JS off everything just sits
+   there, readable. */
 
 /* buttons press, they don't just change colour */
-.btn { transition: background-color 0.2s ease-out, transform 0.15s ease-out; }
+.btn { transition: background-color 0.2s cubic-bezier(0.23,1,0.32,1), transform 0.15s cubic-bezier(0.23,1,0.32,1); }
 .btn:active { transform: scale(0.97); }
 
-/* coffee cards: the photo leans in a touch on hover, nothing bouncy */
-.card { transition: border-color 0.2s ease-out; }
-.card .ph { overflow: hidden; }
-.card .ph img { transition: transform 0.3s ease-out; }
-.card:hover .ph img { transform: scale(1.04); }
+/* size and grind pills answer a hover */
+.pills label { transition: border-color 0.2s cubic-bezier(0.23,1,0.32,1), background-color 0.2s cubic-bezier(0.23,1,0.32,1); }
 
-/* the size and grind pills answer a hover too */
-.pills label { transition: border-color 0.2s ease-out, color 0.2s ease-out, background-color 0.2s ease-out; }
+/* the bag wipe — motion.js adds .wipe-armed when it arms a tile and
+   .wiped when the tile has scrolled into view */
+.bag-card.wipe-armed { clip-path: inset(0 0 100% 0); }
+.bag-card.wiped { clip-path: inset(0 0 0% 0); transition: clip-path 0.5s cubic-bezier(0.16,1,0.3,1); }
 
-/* ---------- roast-day band (home page only) ---------- */
-/* One slow ticker in the roastery orange, saying the same things the
-   page already says — roasted Tuesday & Friday, Portland, shipped the
-   day after. Decorative, so aria-hidden, and it stops dead for
-   reduced-motion folks. */
-.marquee-band { background: var(--orange); color: #fff; overflow: hidden; padding: 12px 0; margin-bottom: 10px; }
-.marquee-track { display: flex; width: max-content; animation: marquee 42s linear infinite; }
-.marquee-set { display: flex; align-items: center; }
-.marquee-set span {
-  font-family: "Zilla Slab", serif; font-weight: 600;
-  font-size: 1.05rem; white-space: nowrap;
+/* picking the bag up: a slight turn, hover-capable devices only */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bag-card .bag { transition: transform 0.2s cubic-bezier(0.23,1,0.32,1); }
+  a.bag-card:hover .bag { transform: rotate(-1.3deg) translateY(-4px); }
 }
-.marquee-set span::after { content: '·'; margin: 0 28px; opacity: 0.6; font-weight: 400; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- reduced motion ---------- */
-/* motion.js already refuses to run for these folks; this covers the
-   pure-CSS pieces (the band, the hover transitions) too. */
+/* motion.js refuses to run for these folks; this stills the pure-CSS
+   pieces too. */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-  .btn, .main-nav a::after, .card, .card .ph img,
-  .pills label, .faq-a, .faq-x { transition: none; }
+  .btn, .pills label, .faq-a, .faq-x { transition: none; }
+  .bag-card.wiped { transition: none; }
   .carousel .slide.is-active { animation: none; }
 }
