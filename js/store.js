@@ -91,13 +91,16 @@ var MILLRACE = (function () {
     return null;
   }
 
-  // the little fact chips on the cards and the product page — origin,
-  // process, altitude, straight from the catalogue entry
+  // the label fields printed on every bag — origin, process, altitude,
+  // roast, straight from the catalogue entry. Typeset as ruled label
+  // rows, not chips: this is the text off the bag itself.
   function specChips(c) {
-    return '<span class="chip-row">' +
-      '<span class="chip">' + c.origin + '</span>' +
-      '<span class="chip">' + c.process + '</span>' +
-      '<span class="chip">' + c.altitude + '</span></span>';
+    function row(k, v) { return '<span class="lf"><i>' + k + '</i><b>' + v + '</b></span>'; }
+    return '<span class="label-fields">' +
+      row('Origin', c.origin) +
+      row('Process', c.process) +
+      row('Altitude', c.altitude) +
+      row('Roast', c.roast) + '</span>';
   }
 
   function price(c, size) { return size === '1kg' ? c.price1kg : c.price250; }
@@ -124,6 +127,72 @@ var MILLRACE = (function () {
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmtDate(d) { return DAYS[d.getDay()] + ' ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+  var FULLDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  // ---- the roast board ----
+  // The week, computed from the real calendar and the real catalogue.
+  // Nothing here is typed in by hand: the dates come from Date, the
+  // coffee names come from COFFEES, and the rhythm (green Monday, roast
+  // Tuesday & Friday, cupping Wednesday & Saturday, fix-it Thursday)
+  // is how the roastery already describes its own week.
+  function mondayOf(from) {
+    var d = new Date(from); d.setHours(0, 0, 0, 0);
+    var back = (d.getDay() + 6) % 7; // Mon = 0 ... Sun = 6
+    d.setDate(d.getDate() - back);
+    return d;
+  }
+  // which coffees roast on which day rotates week to week through the
+  // catalogue, so both roast days always name real bags from the list
+  function roastLists(monday) {
+    var epoch = new Date(2025, 0, 6); // a Monday
+    var weeks = Math.round((monday - epoch) / (7 * 24 * 60 * 60 * 1000));
+    var tue = [], fri = [];
+    COFFEES.forEach(function (c, i) {
+      ((i + weeks) % 2 === 0 ? tue : fri).push(c.name);
+    });
+    return { tue: tue, fri: fri };
+  }
+  function weekBoard(from) {
+    var monday = mondayOf(from);
+    var lists = roastLists(monday);
+    var today = new Date(from); today.setHours(0, 0, 0, 0);
+    var plan = [
+      { events: ['Green coffee comes in'], coffees: null },
+      { events: ['Roast day — 12-kilo batches'], coffees: lists.tue },
+      { events: ['Cupping — Tuesday\u2019s roast gets tasted', 'Tuesday\u2019s roast ships'], coffees: null },
+      { events: ['Fix the roaster. It always breaks on a Thursday.'], coffees: null },
+      { events: ['Roast day — 12-kilo batches', 'Counter open 9–2'], coffees: lists.fri },
+      { events: ['Cupping — Friday\u2019s roast gets tasted', 'Friday\u2019s roast ships', 'Counter open 9–2'], coffees: null },
+      { events: ['No roast. Orders wait for Tuesday.'], coffees: null }
+    ];
+    return plan.map(function (p, i) {
+      var date = new Date(monday); date.setDate(monday.getDate() + i);
+      return {
+        date: date, dow: date.getDay(), day: FULLDAYS[date.getDay()],
+        events: p.events, coffees: p.coffees,
+        roast: !!p.coffees, today: date.getTime() === today.getTime()
+      };
+    });
+  }
+  // the one line the board speaks with — where today sits in the week
+  // and what ordering now gets you, from the same calendar maths
+  function boardLine(from) {
+    var now = new Date(from); now.setHours(0, 0, 0, 0);
+    var day = FULLDAYS[now.getDay()];
+    var next = nextRoast(now);
+    if (next.getTime() === now.getTime()) {
+      var after = new Date(now); after.setDate(after.getDate() + 1);
+      return 'Today is ' + day + ' — roast day. Order today and your bag ships tomorrow. ' +
+        'Miss it and the next roast is ' + fmtDate(nextRoast(after)) + '.';
+    }
+    var tomorrow = new Date(now); tomorrow.setDate(tomorrow.getDate() + 1);
+    if (next.getTime() === tomorrow.getTime()) {
+      return 'Today is ' + day + '. Roasting tomorrow, ' + fmtDate(next) +
+        ' — order tonight and yours is in that roast, shipped the day after.';
+    }
+    return 'Today is ' + day + '. Next roast ' + fmtDate(next) +
+      ' — order before it and yours is in that batch, shipped the day after.';
+  }
 
   // ---- storage ----
   function read(key, fallback) {
@@ -179,6 +248,7 @@ var MILLRACE = (function () {
   return {
     COFFEES: COFFEES, coffee: coffee, price: price, specChips: specChips,
     lastRoast: lastRoast, nextRoast: nextRoast, fmtDate: fmtDate,
+    weekBoard: weekBoard, boardLine: boardLine,
     getCart: getCart, saveCart: saveCart, addToCart: addToCart,
     cartCount: cartCount, cartSubtotal: cartSubtotal, shippingFor: shippingFor,
     money: money, getOrders: getOrders, saveOrder: saveOrder,
