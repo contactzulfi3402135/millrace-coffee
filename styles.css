@@ -82,6 +82,11 @@ img { max-width: 100%; display: block; }
 .card .price { font-family: "Zilla Slab", serif; font-size: 19px; }
 .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
   border: 1.5px solid var(--ink); padding: 2px 8px; border-radius: 2px; }
+
+/* fact chips on coffee cards + product page */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.chip { font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+  border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
 .tag.hot { border-color: var(--orange); color: var(--orange-dark); }
 
 /* roastery story — staggered photo collage + dated beats */

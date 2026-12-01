@@ -45,6 +45,7 @@
       '<span class="ph"><img src="' + c.img + '" alt="' + c.name + '"></span>' +
       '<span class="body"><h3>' + c.name + '</h3>' +
       '<span class="notes">' + c.notes + '</span>' +
+      M.specChips(c) +
       '<span class="row"><span class="price">from ' + M.money(c.price250) + '</span>' +
       (c.seasonal ? '<span class="tag hot">Seasonal</span>' : '<span class="tag">' + c.roast + '</span>') +
       '</span></span></a>';

@@ -91,6 +91,15 @@ var MILLRACE = (function () {
     return null;
   }
 
+  // the little fact chips on the cards and the product page — origin,
+  // process, altitude, straight from the catalogue entry
+  function specChips(c) {
+    return '<span class="chip-row">' +
+      '<span class="chip">' + c.origin + '</span>' +
+      '<span class="chip">' + c.process + '</span>' +
+      '<span class="chip">' + c.altitude + '</span></span>';
+  }
+
   function price(c, size) { return size === '1kg' ? c.price1kg : c.price250; }
 
   // ---- roast days: Tuesday (2) and Friday (5) ----
@@ -168,7 +177,7 @@ var MILLRACE = (function () {
   }
 
   return {
-    COFFEES: COFFEES, coffee: coffee, price: price,
+    COFFEES: COFFEES, coffee: coffee, price: price, specChips: specChips,
     lastRoast: lastRoast, nextRoast: nextRoast, fmtDate: fmtDate,
     getCart: getCart, saveCart: saveCart, addToCart: addToCart,
     cartCount: cartCount, cartSubtotal: cartSubtotal, shippingFor: shippingFor,
