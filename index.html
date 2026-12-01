@@ -12,45 +12,25 @@
 <body>
 
 <section class="hero"><div class="wrap">
-  <div>
-    <h1>Coffee roasted on <span class="stamp">Tuesdays &amp; Fridays.</span> Shipped the day after.</h1>
-    <p class="lede">We are a small roastery on SE Ankeny in Portland. Eight coffees, roasted in 12-kilo batches, none of it sitting in a warehouse going stale. If a bag is more than ten days off roast, we do not sell it — we drink it ourselves, sadly.</p>
-    <p>
-      <a class="btn" href="shop.html">Shop the coffee</a>
-      <a class="btn ghost" href="about.html" style="margin-left:8px">About the roastery</a>
-    </p>
-    <div class="hero-meta">
-      <span><b>Next roast:</b> <span id="next-roast">—</span></span>
-      <span><b>Last roast:</b> <span id="last-roast">—</span></span>
-      <span><b>Shipping:</b> free over $40</span>
-    </div>
-  </div>
-  <figure class="hero-photo" style="margin:0">
-    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&q=80&auto=format&fit=crop" alt="Roasting a batch at the Millrace roastery">
-    <figcaption>Thursday is for fixing the roaster. It always breaks on a Thursday.</figcaption>
-  </figure>
+  <h1>Coffee roasted on <span class="stamp">Tuesdays &amp; Fridays.</span></h1>
+  <p class="lede"><b>Shipped the day after.</b> We are a small roastery on SE Ankeny in Portland. Eight coffees, roasted in 12-kilo batches, none of it sitting in a warehouse going stale. If a bag is more than ten days off roast, we do not sell it — we drink it ourselves, sadly.</p>
+  <div class="hero-bags" id="featured"></div>
+  <p class="hero-cta">
+    <a class="btn" href="shop.html">Shop all eight</a>
+    <a class="btn ghost" href="about.html">About the roastery</a>
+  </p>
 </div></section>
 
-<div class="roast-band"><div class="wrap">
-  <h2>How the week works</h2>
-  <p>Green coffee comes in Monday. We roast Tuesday and Friday, cup everything Wednesday and Saturday morning, and ship the day after each roast. Order by Monday night and your coffee is roasted Tuesday, in the mail Wednesday.</p>
-  <span class="next" id="band-next">Next roast: —</span>
-</div></div>
-
-<section class="section"><div class="wrap">
-  <div class="section-head">
-    <h2>Start with these three</h2>
-    <p>The full list is eight. These are the ones people reorder.</p>
+<div class="board strip"><div class="wrap">
+  <div class="board-head">
+    <h2>The Roast Board</h2>
+    <a href="shop.html#board">See the whole week →</a>
   </div>
-  <div class="grid" id="featured"></div>
-</div></section>
-
-<div class="marquee-band" aria-hidden="true"><div class="marquee-track">
-  <div class="marquee-set">
-    <span>Roasted Tuesday &amp; Friday</span><span>Portland, Oregon</span><span>Shipped the day after roast</span><span>Free shipping over $40</span><span>12-kilo batches, nothing warehoused</span>
-  </div>
-  <div class="marquee-set">
-    <span>Roasted Tuesday &amp; Friday</span><span>Portland, Oregon</span><span>Shipped the day after roast</span><span>Free shipping over $40</span><span>12-kilo batches, nothing warehoused</span>
+  <p class="board-line" id="board-line">—</p>
+  <div class="board-facts">
+    <span><b>Last roast:</b> <span id="last-roast">—</span></span>
+    <span><b>Next roast:</b> <span id="next-roast">—</span></span>
+    <span><b>Shipping:</b> $6 — free over $40</span>
   </div>
 </div></div>
 
@@ -60,20 +40,20 @@
     <p>Nine years, one roaster, no plans to get big.</p>
   </div>
   <div class="story-grid">
-    <div class="collage">
-      <figure class="col-photo" data-drift="6">
+    <div class="collage graded">
+      <figure class="col-photo">
         <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&q=80&auto=format&fit=crop" alt="Roasting a batch at the Millrace roastery">
         <figcaption>The 12-kilo, doing its Tuesday shift.</figcaption>
       </figure>
-      <figure class="col-photo" data-drift="-5">
+      <figure class="col-photo">
         <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=80&auto=format&fit=crop" alt="Roasted beans, close up">
         <figcaption>House Blend, just out of the cooling tray.</figcaption>
       </figure>
-      <figure class="col-photo" data-drift="-7">
+      <figure class="col-photo">
         <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=80&auto=format&fit=crop" alt="A cup of coffee on the counter">
         <figcaption>Cupping on Wednesday. Everything gets tasted.</figcaption>
       </figure>
-      <figure class="col-photo" data-drift="5">
+      <figure class="col-photo">
         <img src="https://images.unsplash.com/photo-1524350876685-274059332603?w=900&q=80&auto=format&fit=crop" alt="Green coffee, waiting to be roasted">
         <figcaption>Green, waiting its turn.</figcaption>
       </figure>
@@ -110,15 +90,6 @@
     </ol>
   </div>
 </div></section>
-
-<div class="stats-band"><div class="wrap">
-  <div class="stats" id="stats">
-    <div class="stat"><span class="stat-num num">2</span><span class="stat-label">roast days a week — Tuesday &amp; Friday, shipped the day after</span></div>
-    <div class="stat"><span class="stat-num num">12 kg</span><span class="stat-label">in every batch, and one person tastes each batch before it is bagged</span></div>
-    <div class="stat"><span class="stat-num num" id="stat-coffees">8</span><span class="stat-label" id="stat-coffees-label">coffees on the list</span></div>
-    <div class="stat"><span class="stat-num num">~30</span><span class="stat-label">cafés, bakeries, and offices supplied around Portland</span></div>
-  </div>
-</div></div>
 
 <section class="section"><div class="wrap">
   <div class="section-head"><h2>From the inbox</h2><p>Real emails, typos kept.</p></div>
@@ -185,30 +156,29 @@
 <script src="js/home.js"></script>
 <script>
   var M = MILLRACE;
+
+  // the board strip: every word computed from the calendar + catalogue
+  document.getElementById('board-line').textContent = M.boardLine(new Date());
   document.getElementById('next-roast').textContent = M.fmtDate(M.nextRoast(new Date()));
   document.getElementById('last-roast').textContent = M.fmtDate(M.lastRoast(new Date()));
-  document.getElementById('band-next').textContent = 'Next roast: ' + M.fmtDate(M.nextRoast(new Date()));
 
-  // stats band: the counts come from the catalogue itself, so the band
-  // can never promise a coffee that is not on the list
-  var COUNTRIES = ['Brazil', 'Colombia', 'Ethiopia', 'Sumatra', 'Kenya'];
-  var grown = COUNTRIES.filter(function (name) {
-    return M.COFFEES.some(function (c) { return c.origin.indexOf(name) !== -1; });
-  }).length;
-  document.getElementById('stat-coffees').textContent = M.COFFEES.length;
-  document.getElementById('stat-coffees-label').textContent =
-    'coffees on the list, from ' + grown + ' growing countries';
-
+  // the hero is three bags — the ones people reorder — set as labels
+  function bagCard(c, cls) {
+    return '<a class="card bag-card ' + cls + '" href="product.html?id=' + c.id + '">' +
+      '<span class="bag">' +
+      (c.seasonal ? '<span class="bag-stamp">Seasonal</span>' : '') +
+      '<span class="bag-label">' +
+      '<span class="bag-brand">Millrace Coffee Roasters · Portland, OR</span>' +
+      '<span class="bag-name">' + c.name + '</span>' +
+      M.specChips(c) +
+      '<span class="bag-notes">' + c.notes + '</span>' +
+      '<span class="bag-foot"><span class="bag-price">' + M.money(c.price250) + '</span>' +
+      '<span class="bag-size">250g bag · 1kg ' + M.money(c.price1kg) + '</span></span>' +
+      '</span></span></a>';
+  }
   var featured = ['house', 'guji', 'nightshift'];
   document.getElementById('featured').innerHTML = featured.map(function (id) {
-    var c = M.coffee(id);
-    return '<a class="card" href="product.html?id=' + c.id + '">' +
-      '<span class="ph"><img src="' + c.img + '" alt="' + c.name + '"></span>' +
-      '<span class="body"><h3>' + c.name + '</h3>' +
-      '<span class="notes">' + c.notes + '</span>' +
-      M.specChips(c) +
-      '<span class="row"><span class="price">from ' + M.money(c.price250) + '</span>' +
-      '<span class="tag">' + c.roast + ' roast</span></span></span></a>';
+    return bagCard(M.coffee(id), 'big');
   }).join('');
 
   var sel = document.getElementById('sub-coffee');
@@ -226,9 +196,6 @@
     e.target.querySelector('button').disabled = true;
   });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>

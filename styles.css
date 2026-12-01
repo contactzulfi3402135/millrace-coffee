@@ -70,19 +70,19 @@ img { max-width: 100%; display: block; }
    top, and the printed label carrying every fact. The label is the
    design — name, ruled fields, notes, price. */
 .bag-card { display: block; text-decoration: none; color: var(--ink); }
-.bag { position: relative; background: var(--kraft); padding-bottom: 20px; }
+.bag { display: block; position: relative; background: var(--kraft); padding-bottom: 20px; }
 .bag::before { content: ''; display: block; height: 24px; background: var(--kraft-deep);
   border-bottom: 2px solid rgba(42,32,25,.35); }
 .bag::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 10px;
   background: rgba(42,32,25,.08); }
-.bag-label { background: var(--label); border: 1px solid rgba(42,32,25,.25);
+.bag-label { display: block; background: var(--label); border: 1px solid rgba(42,32,25,.25);
   margin: 20px 18px 0; padding: 16px 16px 13px; }
-.bag-brand { font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+.bag-brand { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
   color: var(--ink-soft); text-align: center; }
-.bag-name { font-family: "Zilla Slab", Georgia, serif; font-weight: 700; font-size: 24px;
+.bag-name { display: block; font-family: "Zilla Slab", Georgia, serif; font-weight: 700; font-size: 24px;
   line-height: 1.08; text-align: center; margin-top: 6px; text-wrap: balance; }
 .bag-card.big .bag-name { font-size: 31px; }
-.bag-notes { font-size: 14px; color: var(--ink-soft); margin-top: 10px; }
+.bag-notes { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 10px; }
 .bag-card.big .bag-notes { font-size: 15px; }
 .bag-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 12px; }
 .bag-price { font-weight: 700; font-size: 20px; color: var(--orange); font-variant-numeric: tabular-nums; }
