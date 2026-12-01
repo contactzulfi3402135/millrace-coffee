@@ -55,6 +55,72 @@
 </div></div>
 
 <section class="section"><div class="wrap">
+  <div class="section-head">
+    <h2>The short version of us</h2>
+    <p>Nine years, one roaster, no plans to get big.</p>
+  </div>
+  <div class="story-grid">
+    <div class="collage">
+      <figure class="col-photo" data-drift="6">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&q=80&auto=format&fit=crop" alt="Roasting a batch at the Millrace roastery">
+        <figcaption>The 12-kilo, doing its Tuesday shift.</figcaption>
+      </figure>
+      <figure class="col-photo" data-drift="-5">
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=80&auto=format&fit=crop" alt="Roasted beans, close up">
+        <figcaption>House Blend, just out of the cooling tray.</figcaption>
+      </figure>
+      <figure class="col-photo" data-drift="-7">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=80&auto=format&fit=crop" alt="A cup of coffee on the counter">
+        <figcaption>Cupping on Wednesday. Everything gets tasted.</figcaption>
+      </figure>
+      <figure class="col-photo" data-drift="5">
+        <img src="https://images.unsplash.com/photo-1524350876685-274059332603?w=900&q=80&auto=format&fit=crop" alt="Green coffee, waiting to be roasted">
+        <figcaption>Green, waiting its turn.</figcaption>
+      </figure>
+    </div>
+    <ol class="story-beats">
+      <li class="beat">
+        <span class="beat-year">2016</span>
+        <div>
+          <h3>A borrowed van and a secondhand roaster</h3>
+          <p>Millrace opens at 214 SE Ankeny with a used 12-kilo roaster, a borrowed delivery van, and more confidence than cash. The building sits where a millrace used to run under the street — that is the whole story behind the name.</p>
+        </div>
+      </li>
+      <li class="beat">
+        <span class="beat-year">First year</span>
+        <div>
+          <h3>Two bakeries take a chance</h3>
+          <p>The first wholesale list is exactly two bakeries, ordering by the kilo and paying on time. Devon still does the deliveries. The list is longer now; the deal is the same — no contracts, stop whenever.</p>
+        </div>
+      </li>
+      <li class="beat">
+        <span class="beat-year">Twice since</span>
+        <div>
+          <h3>The roaster gets rebuilt. Then rebuilt again.</h3>
+          <p>Same machine, same size, on purpose. A bigger roaster would mean bigger batches and older coffee on the shelf, and old coffee is the one thing we are not selling.</p>
+        </div>
+      </li>
+      <li class="beat">
+        <span class="beat-year">Today</span>
+        <div>
+          <h3>Three people, two roast days</h3>
+          <p>Mara roasts, June packs and fixes the stamp, Devon supplies about thirty cafés, bakeries, and offices around Portland. Roasts still land on Tuesday and Friday, and the counter is open Friday and Saturday, 9–2.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div></section>
+
+<div class="stats-band"><div class="wrap">
+  <div class="stats" id="stats">
+    <div class="stat"><span class="stat-num num">2</span><span class="stat-label">roast days a week — Tuesday &amp; Friday, shipped the day after</span></div>
+    <div class="stat"><span class="stat-num num">12 kg</span><span class="stat-label">in every batch, and one person tastes each batch before it is bagged</span></div>
+    <div class="stat"><span class="stat-num num" id="stat-coffees">8</span><span class="stat-label" id="stat-coffees-label">coffees on the list</span></div>
+    <div class="stat"><span class="stat-num num">~30</span><span class="stat-label">cafés, bakeries, and offices supplied around Portland</span></div>
+  </div>
+</div></div>
+
+<section class="section"><div class="wrap">
   <div class="section-head"><h2>From the inbox</h2><p>Real emails, typos kept.</p></div>
   <div class="quotes">
     <blockquote>"The Guji made my mornings stupid good. I have stopped buying coffee at the place by my office and the guy noticed."<footer>— Renata, Seattle (ordered 6 times)</footer></blockquote>
@@ -88,6 +154,16 @@
   document.getElementById('next-roast').textContent = M.fmtDate(M.nextRoast(new Date()));
   document.getElementById('last-roast').textContent = M.fmtDate(M.lastRoast(new Date()));
   document.getElementById('band-next').textContent = 'Next roast: ' + M.fmtDate(M.nextRoast(new Date()));
+
+  // stats band: the counts come from the catalogue itself, so the band
+  // can never promise a coffee that is not on the list
+  var COUNTRIES = ['Brazil', 'Colombia', 'Ethiopia', 'Sumatra', 'Kenya'];
+  var grown = COUNTRIES.filter(function (name) {
+    return M.COFFEES.some(function (c) { return c.origin.indexOf(name) !== -1; });
+  }).length;
+  document.getElementById('stat-coffees').textContent = M.COFFEES.length;
+  document.getElementById('stat-coffees-label').textContent =
+    'coffees on the list, from ' + grown + ' growing countries';
 
   var featured = ['house', 'guji', 'nightshift'];
   document.getElementById('featured').innerHTML = featured.map(function (id) {

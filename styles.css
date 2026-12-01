@@ -84,6 +84,29 @@ img { max-width: 100%; display: block; }
   border: 1.5px solid var(--ink); padding: 2px 8px; border-radius: 2px; }
 .tag.hot { border-color: var(--orange); color: var(--orange-dark); }
 
+/* roastery story — staggered photo collage + dated beats */
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+.collage { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.col-photo { background: var(--kraft); padding: 10px 10px 30px; margin: 0; }
+.col-photo img { width: 100%; height: 225px; object-fit: cover; }
+.col-photo figcaption { font-family: "Zilla Slab", serif; font-size: 14.5px; padding-top: 8px; color: var(--ink); }
+.col-photo:nth-child(1) { transform: rotate(-1.1deg); }
+.col-photo:nth-child(2) { transform: translateY(36px) rotate(1.3deg); }
+.col-photo:nth-child(3) { transform: rotate(0.8deg); }
+.col-photo:nth-child(4) { transform: translateY(36px) rotate(-0.9deg); }
+.story-beats { list-style: none; margin: 0; padding: 0; }
+.beat { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+.beat:first-child { padding-top: 2px; }
+.beat-year { font-family: "Zilla Slab", serif; font-weight: 700; font-size: 19px; color: var(--orange-dark); }
+.beat h3 { font-size: 20px; margin-bottom: 5px; }
+.beat p { margin: 0; color: var(--ink-soft); }
+
+/* stats band */
+.stats-band { background: var(--kraft); margin: 6px 0 42px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding: 28px 0; }
+.stat-num { display: block; font-family: "Zilla Slab", serif; font-weight: 700; font-size: 42px; line-height: 1; }
+.stat-label { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.45; color: #453d33; }
+
 /* quotes */
 .quotes { display: grid; grid-template-columns: 1.2fr .8fr; gap: 26px; }
 blockquote { margin: 0; border-left: 4px solid var(--orange); padding: 4px 0 4px 18px; font-family: "Zilla Slab", serif; font-size: 22px; }
@@ -179,7 +202,8 @@ form input:focus, form select:focus, form textarea:focus { border-color: var(--o
 .order-num { font-family: "Zilla Slab", serif; font-size: 26px; color: var(--orange-dark); }
 
 @media (max-width: 900px) {
-  .hero .wrap, .product, .two-col, .sub-band .wrap, .quotes { grid-template-columns: 1fr; }
+  .hero .wrap, .product, .two-col, .sub-band .wrap, .quotes, .story-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
   .grid { grid-template-columns: 1fr 1fr; }
   .site-footer .cols { grid-template-columns: 1fr 1fr; }
   .hero h1 { font-size: 38px; }

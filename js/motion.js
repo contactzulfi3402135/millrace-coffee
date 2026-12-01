@@ -179,6 +179,8 @@
     { box: '#featured', item: '.card' },
     { box: '#grid', item: '.card' },
     { box: '.quotes', item: 'blockquote' },
+    { box: '.story-beats', item: '.beat' },
+    { box: '.stats', item: '.stat' },
     { box: '.roast-band .wrap', item: ':scope > *' },
     { box: '.sub-band .wrap', item: ':scope > *' }
   ];
@@ -200,7 +202,9 @@
   // everything else — section heads, the freshness note — fades up
   // on its own as it arrives
   var singles = [];
-  ['.section-head', '.batch-note'].forEach(function (sel) {
+  // the collage fades in as one piece — its photos carry hand-set tilts
+  // in the CSS, and a per-photo transform from GSAP would wipe them out
+  ['.section-head', '.batch-note', '.collage'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el) {
       if (claimed.has(el) || insideClaimed(el) || hasClaimedInside(el)) return;
       claim(el);
@@ -214,6 +218,29 @@
       start: 'top 80%',
       once: true,
       onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.85 }); }
+    });
+  });
+
+  /* ---------- story collage parallax ---------- */
+
+  // Each collage photo drifts at its own rate (data-drift on the figure)
+  // as the story section passes — staggered, like the prints were pinned
+  // up one at a time. The drift stays inside the kraft frame.
+  document.querySelectorAll('.col-photo').forEach(function (fig) {
+    var img = fig.querySelector('img');
+    if (!img) return;
+    wrapPhoto(img);
+    var drift = parseFloat(fig.getAttribute('data-drift') || '6', 10);
+    gsap.set(img, { scale: 1.18 });
+    gsap.fromTo(img, { yPercent: -drift }, {
+      yPercent: drift,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: fig.closest('.collage'),
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
     });
   });
 
