@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Millrace Coffee Roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="section" style="padding-top:38px"><div class="wrap">
+  <div id="checkout-main">
+    <div class="section-head"><h2>Checkout</h2><p>We email a payment link with your confirmation — no card details on this page.</p></div>
+    <div class="two-col">
+      <form id="co-form" novalidate>
+        <div class="field"><label class="fl" for="f-name">Full name</label>
+          <input type="text" id="f-name" autocomplete="name"><div class="err">We need a name for the bag label.</div></div>
+        <div class="field"><label class="fl" for="f-email">Email</label>
+          <input type="email" id="f-email" autocomplete="email"><div class="err">That email does not look right — the payment link goes there.</div></div>
+        <div class="field"><label class="fl" for="f-addr">Street address</label>
+          <input type="text" id="f-addr" autocomplete="street-address"><div class="err">We need a street address to ship to.</div></div>
+        <div style="display:grid;grid-template-columns:1.2fr .8fr .6fr;gap:14px">
+          <div class="field"><label class="fl" for="f-city">City</label>
+            <input type="text" id="f-city" autocomplete="address-level2"><div class="err">City?</div></div>
+          <div class="field"><label class="fl" for="f-state">State</label>
+            <input type="text" id="f-state" autocomplete="address-level1"><div class="err">State?</div></div>
+          <div class="field"><label class="fl" for="f-zip">ZIP</label>
+            <input type="text" id="f-zip" autocomplete="postal-code"><div class="err">ZIP?</div></div>
+        </div>
+        <div class="field"><label class="fl" for="f-notes">Notes for us (optional)</label>
+          <textarea id="f-notes" rows="2" placeholder="Leave at the side door, extra stamp, whatever."></textarea></div>
+        <button class="btn" type="submit" style="width:100%">Place order</button>
+        <p style="font-size:14.5px;color:var(--ink-soft)">Placing the order reserves your bags in the next roast run. Nothing is charged until you use the payment link in the confirmation email.</p>
+      </form>
+      <div class="summary-box" id="summary"></div>
+    </div>
+  </div>
+  <div id="confirm" style="display:none"></div>
+</div></section>
+
+<script src="js/store.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/app.js"></script>
+<script>
+  var M = MILLRACE;
+  var cart = M.getCart();
+  var subtotal = M.cartSubtotal(), shipping = M.shippingFor(subtotal);
+
+  function renderSummary() {
+    if (!cart.length) {
+      document.getElementById('summary').innerHTML = '<h3>Order summary</h3><p>Your cart is empty. <a href="shop.html">Shop first →</a></p>';
+      return;
+    }
+    var lines = cart.map(function (item) {
+      var c = M.coffee(item.id);
+      return '<div class="row" style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)">' +
+        '<span>' + c.name + ' <span style="color:var(--ink-soft)">' + item.size + ' · ' + item.grind + ' × ' + item.qty + '</span></span>' +
+        '<span class="num">' + M.money(M.price(c, item.size) * item.qty) + '</span></div>';
+    }).join('');
+    document.getElementById('summary').innerHTML = '<h3>Order summary</h3>' + lines +
+      '<div class="row" style="display:flex;justify-content:space-between;padding:6px 0"><span>Subtotal</span><span class="num">' + M.money(subtotal) + '</span></div>' +
+      '<div class="row" style="display:flex;justify-content:space-between;padding:6px 0"><span>Shipping</span><span class="num">' + (shipping === 0 ? 'Free' : M.money(shipping)) + '</span></div>' +
+      '<div class="row" style="display:flex;justify-content:space-between;padding:6px 0;font-family:Zilla Slab,serif;font-size:21px"><span>Total</span><span class="num">' + M.money(subtotal + shipping) + '</span></div>' +
+      '<p style="font-size:14.5px;color:var(--ink-soft);margin-bottom:0">Ships the day after the next roast (' + M.fmtDate(M.nextRoast(new Date())) + ' roast).</p>';
+  }
+  renderSummary();
+
+  function check(id, ok) {
+    var el = document.getElementById(id);
+    el.closest('.field').classList.toggle('bad', !ok);
+    return ok;
+  }
+
+  document.getElementById('co-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!cart.length) return;
+    var name = document.getElementById('f-name').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var ok = true;
+    ok = check('f-name', name.length > 1) && ok;
+    ok = check('f-email', /.+@.+\..+/.test(email)) && ok;
+    ok = check('f-addr', document.getElementById('f-addr').value.trim().length > 3) && ok;
+    ok = check('f-city', document.getElementById('f-city').value.trim().length > 1) && ok;
+    ok = check('f-state', document.getElementById('f-state').value.trim().length > 1) && ok;
+    ok = check('f-zip', document.getElementById('f-zip').value.trim().length > 2) && ok;
+    if (!ok) return;
+
+    var num = 'MC-' + (1042 + M.getOrders().length + Math.floor(Math.random() * 3));
+    var order = {
+      num: num, name: name, email: email,
+      city: document.getElementById('f-city').value.trim() + ', ' + document.getElementById('f-state').value.trim().toUpperCase(),
+      items: cart.map(function (i) { return { id: i.id, size: i.size, grind: i.grind, qty: i.qty }; }),
+      subtotal: subtotal, shipping: shipping, total: subtotal + shipping,
+      status: 'New', when: M.fmtDate(new Date())
+    };
+    M.saveOrder(order);
+    M.saveCart([]);
+    window.millraceRefreshCartCount();
+
+    document.getElementById('checkout-main').style.display = 'none';
+    var conf = document.getElementById('confirm');
+    conf.style.display = 'block';
+    conf.innerHTML = '<div class="confirm-box">' +
+      '<h1>Order in. Thank you, ' + name.split(' ')[0] + '.</h1>' +
+      '<p class="order-num">Order ' + num + '</p>' +
+      '<p>Your coffee joins the <b>' + M.fmtDate(M.nextRoast(new Date())) + '</b> roast and ships the day after. ' +
+      'We just emailed <b>' + email + '</b> a confirmation with a payment link — pay it before the roast run and your bags are stamped with your name on them. (In this demo the email stays imaginary, but the order is saved in the roastery view.)</p>' +
+      '<p><b>Total: ' + M.money(order.total) + '</b>' + (shipping === 0 ? ' with free shipping.' : ' including $6 shipping.') + '</p>' +
+      '<p style="margin-bottom:0"><a class="btn ink" href="shop.html">Keep shopping</a></p></div>';
+    window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>

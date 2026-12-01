@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart — Millrace Coffee Roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="section" style="padding-top:38px"><div class="wrap">
+  <div class="section-head"><h2>Your cart</h2><p id="cart-note"></p></div>
+  <div id="cart-body"></div>
+</div></section>
+
+<script src="js/store.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/app.js"></script>
+<script>
+  var M = MILLRACE;
+  var body = document.getElementById('cart-body');
+
+  function render() {
+    var cart = M.getCart();
+    window.millraceRefreshCartCount();
+    if (!cart.length) {
+      body.innerHTML = '<p>Nothing in the cart yet. <a href="shop.html">Fix that →</a></p>';
+      document.getElementById('cart-note').textContent = '';
+      return;
+    }
+    var subtotal = M.cartSubtotal();
+    var shipping = M.shippingFor(subtotal);
+    document.getElementById('cart-note').textContent = 'Roasted Tue & Fri — your order joins the next roast run.';
+
+    var rows = cart.map(function (item, idx) {
+      var c = M.coffee(item.id);
+      var line = M.price(c, item.size) * item.qty;
+      return '<tr>' +
+        '<td><img class="thumb" src="' + c.img + '" alt=""></td>' +
+        '<td><b class="slab" style="font-size:18px">' + c.name + '</b><br><span style="color:var(--ink-soft)">' + item.size + ' · ' + item.grind + '</span></td>' +
+        '<td class="num">' + M.money(M.price(c, item.size)) + '</td>' +
+        '<td><button class="qty-btn" data-act="dec" data-idx="' + idx + '">−</button> ' +
+            '<span class="num" style="display:inline-block;min-width:20px;text-align:center">' + item.qty + '</span> ' +
+            '<button class="qty-btn" data-act="inc" data-idx="' + idx + '">+</button><br>' +
+            '<button class="link-btn" data-act="rm" data-idx="' + idx + '">Remove</button></td>' +
+        '<td class="num"><b>' + M.money(line) + '</b></td></tr>';
+    }).join('');
+
+    var shipMsg = shipping === 0
+      ? '<b>Free shipping</b> — your order is over $40.'
+      : 'You are <b>' + M.money(40 - subtotal) + '</b> from free shipping. Shipping is a flat $6 under $40.';
+    var pct = Math.min(100, Math.round(subtotal / 40 * 100));
+
+    body.innerHTML =
+      '<table class="data"><thead><tr><th></th><th>Coffee</th><th>Price</th><th>Qty</th><th>Line total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="ship-line">' + shipMsg + '<div class="ship-bar"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="totals">' +
+        '<div class="row"><span>Subtotal</span><span class="num">' + M.money(subtotal) + '</span></div>' +
+        '<div class="row"><span>Shipping</span><span class="num">' + (shipping === 0 ? 'Free' : M.money(shipping)) + '</span></div>' +
+        '<div class="row grand"><span>Total</span><span class="num">' + M.money(subtotal + shipping) + '</span></div>' +
+        '<p style="margin-top:16px"><a class="btn" href="checkout.html" style="display:block;text-align:center">Checkout</a></p>' +
+        '<p style="font-size:14.5px;color:var(--ink-soft)">No account, no fuss. We email a payment link with your confirmation.</p>' +
+      '</div>';
+  }
+
+  body.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var cart = M.getCart(), idx = +b.dataset.idx;
+    if (b.dataset.act === 'inc') cart[idx].qty++;
+    if (b.dataset.act === 'dec') { cart[idx].qty--; if (cart[idx].qty <= 0) cart.splice(idx, 1); }
+    if (b.dataset.act === 'rm') cart.splice(idx, 1);
+    M.saveCart(cart); render();
+  });
+
+  render();
+</script>
+</body>
+</html>
