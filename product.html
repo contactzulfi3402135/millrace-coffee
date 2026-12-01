@@ -28,20 +28,29 @@
   var nextFrom = new Date(); if (sameDay) nextFrom.setDate(nextFrom.getDate() + 1);
   var next = M.nextRoast(nextFrom);
 
+  // the label fields, set large — the same rows printed on the bag
+  var fields = M.specChips(c).replace('label-fields', 'label-fields big');
+
   document.getElementById('product').innerHTML =
-    '<div class="ph"><img src="' + c.img + '" alt="' + c.name + '"></div>' +
+    '<div>' +
+      '<div class="bag">' +
+        (c.seasonal ? '<span class="bag-stamp">Seasonal</span>' : '') +
+        '<span class="bag-label">' +
+          '<span class="bag-brand">Millrace Coffee Roasters · Portland, OR</span>' +
+          '<span class="bag-name" style="font-size:31px">' + c.name + '</span>' +
+          fields +
+          '<span class="bag-foot"><span class="bag-price">' + M.money(c.price250) + '</span>' +
+          '<span class="bag-size">250g bag · 1kg ' + M.money(c.price1kg) + '</span></span>' +
+        '</span>' +
+      '</div>' +
+      '<figure class="product-photo ph graded"><img src="' + c.img + '" alt="' + c.name + '">' +
+        '<figcaption>' + c.origin + ' · ' + c.process + '</figcaption></figure>' +
+    '</div>' +
     '<div>' +
       '<p style="margin:0 0 6px"><a href="shop.html">← All coffee</a></p>' +
-      '<h1 style="font-size:40px">' + c.name + '</h1>' +
+      '<h1>' + c.name + '</h1>' +
       '<p style="font-size:18px;color:var(--ink-soft);margin:10px 0 0">' + c.notes + '</p>' +
       '<p style="margin:12px 0 0">' + c.blurb + '</p>' +
-      '<div style="margin-top:14px">' + M.specChips(c) + '</div>' +
-      '<table class="spec-table">' +
-        '<tr><td>Origin</td><td>' + c.origin + '</td></tr>' +
-        '<tr><td>Process</td><td>' + c.process + '</td></tr>' +
-        '<tr><td>Altitude</td><td>' + c.altitude + '</td></tr>' +
-        '<tr><td>Roast</td><td>' + c.roast + '</td></tr>' +
-      '</table>' +
       '<div class="batch-note"><b>' + (sameDay ? 'Roasted this morning' : 'From the ' + M.fmtDate(last) + ' roast') + '.</b> ' +
         'Order now and it ships tomorrow. The next roast is ' + M.fmtDate(next) + ' if you would rather wait for that batch — your call, both are fresh.</div>' +
       '<form id="buy">' +
@@ -80,9 +89,6 @@
     document.getElementById('add-btn').textContent = 'Added — add another?';
   });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>
