@@ -21,8 +21,11 @@
   var c = M.coffee(id) || M.COFFEES[0];
   document.title = c.name + ' — Millrace Coffee Roasters';
 
-  var last = M.lastRoast(new Date()), next = M.nextRoast(new Date());
+  var last = M.lastRoast(new Date());
   var sameDay = last.toDateString() === new Date().toDateString();
+  // if we roasted this morning, "next roast" means the following roast day
+  var nextFrom = new Date(); if (sameDay) nextFrom.setDate(nextFrom.getDate() + 1);
+  var next = M.nextRoast(nextFrom);
 
   document.getElementById('product').innerHTML =
     '<div class="ph"><img src="' + c.img + '" alt="' + c.name + '"></div>' +
