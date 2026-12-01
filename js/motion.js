@@ -178,7 +178,6 @@
   var groups = [
     { box: '#featured', item: '.card' },
     { box: '#grid', item: '.card' },
-    { box: '.quotes', item: 'blockquote' },
     { box: '.story-beats', item: '.beat' },
     { box: '.stats', item: '.stat' },
     { box: '.roast-band .wrap', item: ':scope > *' },
@@ -204,7 +203,7 @@
   var singles = [];
   // the collage fades in as one piece — its photos carry hand-set tilts
   // in the CSS, and a per-photo transform from GSAP would wipe them out
-  ['.section-head', '.batch-note', '.collage'].forEach(function (sel) {
+  ['.section-head', '.batch-note', '.collage', '.carousel', '.faq-list'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el) {
       if (claimed.has(el) || insideClaimed(el) || hasClaimedInside(el)) return;
       claim(el);

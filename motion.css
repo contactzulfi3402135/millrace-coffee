@@ -74,5 +74,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .btn, .main-nav a::after, .card, .card .ph img,
-  .pills label { transition: none; }
+  .pills label, .faq-a, .faq-x { transition: none; }
+  .carousel .slide.is-active { animation: none; }
 }
