@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop coffee — Millrace Coffee Roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="section" style="padding-top:38px"><div class="wrap">
+  <div class="section-head">
+    <h2>All eight coffees</h2>
+    <p>250g or 1kg. Whole bean or ground — though we will try to talk you out of pre-ground.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="batch-note" style="margin-top:34px">
+    <b>Roast freshness:</b> everything on this page ships from the most recent Tuesday or Friday roast
+    (<span id="last-roast">—</span>). If you order the day before a roast day, we hold your order and roast it fresh instead of sending the older batch. That is slower and better.
+  </div>
+</div></section>
+
+<div class="sub-band" id="subscribe"><div class="wrap">
+  <div>
+    <h2>Never run out</h2>
+    <p style="margin:8px 0 0">The standing order: a bag every 2 or 4 weeks, roasted the same week it ships, 10% off. Set it up on the <a href="index.html#subscribe">home page</a> — it takes twenty seconds and a human confirms every signup by email.</p>
+  </div>
+  <div>
+    <p class="slab" style="font-size:20px;margin:0">Current standing-order favourite: Colombia Huila.<br><span style="font-size:16px;color:var(--ink-soft)">Nobody has cancelled it in four months. We checked.</span></p>
+  </div>
+</div></div>
+
+<script src="js/store.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/app.js"></script>
+<script>
+  var M = MILLRACE;
+  document.getElementById('last-roast').textContent = M.fmtDate(M.lastRoast(new Date()));
+  document.getElementById('grid').innerHTML = M.COFFEES.map(function (c) {
+    return '<a class="card" href="product.html?id=' + c.id + '">' +
+      '<span class="ph"><img src="' + c.img + '" alt="' + c.name + '"></span>' +
+      '<span class="body"><h3>' + c.name + '</h3>' +
+      '<span class="notes">' + c.notes + '</span>' +
+      '<span class="row"><span class="price">from ' + M.money(c.price250) + '</span>' +
+      (c.seasonal ? '<span class="tag hot">Seasonal</span>' : '<span class="tag">' + c.roast + '</span>') +
+      '</span></span></a>';
+  }).join('');
+</script>
+</body>
+</html>

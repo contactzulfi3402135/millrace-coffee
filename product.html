@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee — Millrace Coffee Roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="wrap"><div class="product" id="product"></div></div>
+
+<script src="js/store.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/app.js"></script>
+<script>
+  var M = MILLRACE;
+  var id = new URLSearchParams(location.search).get('id') || 'house';
+  var c = M.coffee(id) || M.COFFEES[0];
+  document.title = c.name + ' — Millrace Coffee Roasters';
+
+  var last = M.lastRoast(new Date()), next = M.nextRoast(new Date());
+  var sameDay = last.toDateString() === new Date().toDateString();
+
+  document.getElementById('product').innerHTML =
+    '<div class="ph"><img src="' + c.img + '" alt="' + c.name + '"></div>' +
+    '<div>' +
+      '<p style="margin:0 0 6px"><a href="shop.html">← All coffee</a></p>' +
+      '<h1 style="font-size:40px">' + c.name + '</h1>' +
+      '<p style="font-size:18px;color:var(--ink-soft);margin:10px 0 0">' + c.notes + '</p>' +
+      '<p style="margin:12px 0 0">' + c.blurb + '</p>' +
+      '<table class="spec-table">' +
+        '<tr><td>Origin</td><td>' + c.origin + '</td></tr>' +
+        '<tr><td>Process</td><td>' + c.process + '</td></tr>' +
+        '<tr><td>Altitude</td><td>' + c.altitude + '</td></tr>' +
+        '<tr><td>Roast</td><td>' + c.roast + '</td></tr>' +
+      '</table>' +
+      '<div class="batch-note"><b>' + (sameDay ? 'Roasted this morning' : 'From the ' + M.fmtDate(last) + ' roast') + '.</b> ' +
+        'Order now and it ships tomorrow. The next roast is ' + M.fmtDate(next) + ' if you would rather wait for that batch — your call, both are fresh.</div>' +
+      '<form id="buy">' +
+        '<div class="opt-label">Bag size</div><div class="pills" id="size-pills">' +
+          '<label><input type="radio" name="size" value="250g" checked> 250g — ' + M.money(c.price250) + '</label>' +
+          '<label><input type="radio" name="size" value="1kg"> 1kg — ' + M.money(c.price1kg) + '</label></div>' +
+        '<div class="opt-label">Grind</div><div class="pills" id="grind-pills">' +
+          '<label><input type="radio" name="grind" value="Whole bean" checked> Whole bean</label>' +
+          '<label><input type="radio" name="grind" value="Filter"> Filter</label>' +
+          '<label><input type="radio" name="grind" value="Espresso"> Espresso</label>' +
+          '<label><input type="radio" name="grind" value="French press"> French press</label></div>' +
+        '<div style="display:flex;gap:16px;align-items:end;margin-top:24px;flex-wrap:wrap">' +
+          '<div><div class="opt-label" style="margin-top:0">Qty</div><input class="qty num" type="number" id="qty" value="1" min="1" max="12"></div>' +
+          '<div class="big-price num" id="line-price">' + M.money(c.price250) + '</div>' +
+          '<button class="btn" type="submit" id="add-btn">Add to cart</button></div>' +
+        '<p id="added" style="display:none;margin-top:12px"><b>Added.</b> <a href="cart.html">Go to cart →</a></p>' +
+      '</form>' +
+    '</div>';
+
+  function currentPrice() {
+    var size = document.querySelector('input[name=size]:checked').value;
+    var qty = Math.max(1, parseInt(document.getElementById('qty').value || '1', 10));
+    return M.price(c, size) * qty;
+  }
+  document.getElementById('buy').addEventListener('change', function () {
+    document.getElementById('line-price').textContent = M.money(currentPrice());
+  });
+  document.getElementById('buy').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var size = document.querySelector('input[name=size]:checked').value;
+    var grind = document.querySelector('input[name=grind]:checked').value;
+    var qty = Math.max(1, parseInt(document.getElementById('qty').value || '1', 10));
+    M.addToCart(c.id, size, grind, qty);
+    window.millraceRefreshCartCount();
+    document.getElementById('added').style.display = 'block';
+    document.getElementById('add-btn').textContent = 'Added — add another?';
+  });
+</script>
+</body>
+</html>
