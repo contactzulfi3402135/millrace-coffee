@@ -24,9 +24,10 @@ var PICKER = (function () {
       if (s > bestScore) { bestScore = s; best = c; }
     });
     if (!best) return null;
-    var why;
+    var why, exact = bestScore >= 3;
     if (answers.flavour === 'earthy' && best.flavour.indexOf('earthy') === -1) {
       why = 'Honest answer: only the Sumatra goes earthy, and it is not at its best in a ' + brewName(answers.brew) + '. Closest good match is this.';
+      exact = false;
     } else if (bestScore <= 1) {
       why = 'That combination is a bit outside what we roast, so this is the closest honest match.';
     } else if (answers.flavour === 'fruity') {
@@ -38,7 +39,7 @@ var PICKER = (function () {
     } else {
       why = 'No strong flavour preference, so we went with what brews best as ' + brewName(answers.brew) + ' at this roast level.';
     }
-    return { coffee: best, exact: bestScore >= 3, why: why };
+    return { coffee: best, exact: exact, why: why };
   }
 
   function brewName(b) {
