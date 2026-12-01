@@ -26,3 +26,53 @@ html.lenis, html.lenis body { height: auto; }
    onto the page */
 .ph-clip { display: block; overflow: hidden; }
 .ph-clip img { will-change: transform; }
+
+/* ---------- micro-interactions ---------- */
+
+/* nav links grow a line underneath instead of just changing colour;
+   the cart link already has its box, so it sits this one out */
+.main-nav a:not(.cart-link) { position: relative; }
+.main-nav a:not(.cart-link)::after {
+  content: ''; position: absolute; left: 0; bottom: -5px;
+  width: 100%; height: 2px; background: var(--orange);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.22s ease-out;
+}
+.main-nav a:not(.cart-link):hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* buttons press, they don't just change colour */
+.btn { transition: background-color 0.2s ease-out, transform 0.15s ease-out; }
+.btn:active { transform: scale(0.97); }
+
+/* coffee cards: the photo leans in a touch on hover, nothing bouncy */
+.card { transition: border-color 0.2s ease-out; }
+.card .ph { overflow: hidden; }
+.card .ph img { transition: transform 0.3s ease-out; }
+.card:hover .ph img { transform: scale(1.04); }
+
+/* the size and grind pills answer a hover too */
+.pills label { transition: border-color 0.2s ease-out, color 0.2s ease-out, background-color 0.2s ease-out; }
+
+/* ---------- roast-day band (home page only) ---------- */
+/* One slow ticker in the roastery orange, saying the same things the
+   page already says — roasted Tuesday & Friday, Portland, shipped the
+   day after. Decorative, so aria-hidden, and it stops dead for
+   reduced-motion folks. */
+.marquee-band { background: var(--orange); color: #fff; overflow: hidden; padding: 12px 0; margin-bottom: 10px; }
+.marquee-track { display: flex; width: max-content; animation: marquee 42s linear infinite; }
+.marquee-set { display: flex; align-items: center; }
+.marquee-set span {
+  font-family: "Zilla Slab", serif; font-weight: 600;
+  font-size: 1.05rem; white-space: nowrap;
+}
+.marquee-set span::after { content: '·'; margin: 0 28px; opacity: 0.6; font-weight: 400; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- reduced motion ---------- */
+/* motion.js already refuses to run for these folks; this covers the
+   pure-CSS pieces (the band, the hover transitions) too. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .btn, .main-nav a::after, .card, .card .ph img,
+  .pills label { transition: none; }
+}
