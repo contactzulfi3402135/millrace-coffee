@@ -17,10 +17,9 @@
 /* size and grind pills answer a hover */
 .pills label { transition: border-color 0.2s cubic-bezier(0.23,1,0.32,1), background-color 0.2s cubic-bezier(0.23,1,0.32,1); }
 
-/* the bag wipe — motion.js adds .wipe-armed when it arms a tile and
-   .wiped when the tile has scrolled into view */
-.bag-card.wipe-armed { clip-path: inset(0 0 100% 0); }
-.bag-card.wiped { clip-path: inset(0 0 0% 0); transition: clip-path 0.5s cubic-bezier(0.16,1,0.3,1); }
+/* the bag wipe itself is driven from motion.js via the Web
+   Animations API — a tile never carries a resting clip-path, so it
+   stays visible to IntersectionObserver and clickable throughout */
 
 /* picking the bag up: a slight turn, hover-capable devices only */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -33,6 +32,5 @@
    pieces too. */
 @media (prefers-reduced-motion: reduce) {
   .btn, .pills label, .faq-a, .faq-x { transition: none; }
-  .bag-card.wiped { transition: none; }
   .carousel .slide.is-active { animation: none; }
 }
