@@ -149,4 +149,99 @@
       runSplit();
     }
   }
+
+  /* ---------- section reveals ---------- */
+
+  // Everything animated registers here first, so a block and its children
+  // never get two animations stacked on top of each other.
+  var claimed = new Set();
+  function claim(el) {
+    if (claimed.has(el)) return false;
+    claimed.add(el);
+    return true;
+  }
+  function insideClaimed(el) {
+    var found = false;
+    claimed.forEach(function (c) { if (c !== el && c.contains(el)) found = true; });
+    return found;
+  }
+  function hasClaimedInside(el) {
+    var found = false;
+    claimed.forEach(function (c) { if (c !== el && el.contains(c)) found = true; });
+    return found;
+  }
+
+  var HIDDEN = { opacity: 0, y: 30 };
+
+  // grouped things — the coffee cards, the inbox quotes, the bands —
+  // rise together with a small stagger rather than one lonely fade each
+  var groups = [
+    { box: '#featured', item: '.card' },
+    { box: '#grid', item: '.card' },
+    { box: '.quotes', item: 'blockquote' },
+    { box: '.roast-band .wrap', item: ':scope > *' },
+    { box: '.sub-band .wrap', item: ':scope > *' }
+  ];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g.box).forEach(function (box) {
+      var items = Array.prototype.filter.call(box.querySelectorAll(g.item), claim);
+      if (!items.length) return;
+      gsap.set(items, HIDDEN);
+      ScrollTrigger.batch(items, {
+        start: 'top 80%',
+        once: true,
+        onEnter: function (batch) {
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08 });
+        }
+      });
+    });
+  });
+
+  // everything else — section heads, the freshness note — fades up
+  // on its own as it arrives
+  var singles = [];
+  ['.section-head', '.batch-note'].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (claimed.has(el) || insideClaimed(el) || hasClaimedInside(el)) return;
+      claim(el);
+      singles.push(el);
+    });
+  });
+  singles.forEach(function (el) {
+    gsap.set(el, HIDDEN);
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 80%',
+      once: true,
+      onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: 0.85 }); }
+    });
+  });
+
+  /* ---------- product page ---------- */
+
+  // The two columns walk in together on load — the page is short, so
+  // there's nothing to scroll-trigger up top. The big photo then
+  // drifts a little as you scroll past it, kept inside its frame.
+  var product = document.getElementById('product');
+  if (product && product.children.length) {
+    var cols = product.querySelectorAll(':scope > *');
+    gsap.set(cols, { opacity: 0, y: 26 });
+    gsap.to(cols, { opacity: 1, y: 0, duration: 0.85, stagger: 0.1, delay: 0.1 });
+
+    var pimg = product.querySelector('.ph img');
+    if (pimg) {
+      wrapPhoto(pimg);
+      gsap.set(pimg, { scale: 1.18 });
+      gsap.fromTo(pimg, { yPercent: -8 }, {
+        yPercent: 8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: product.querySelector('.ph'),
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    }
+  }
 })();
